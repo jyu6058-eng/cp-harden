@@ -14,17 +14,25 @@
 
 The alternate [cp-harden.sh](cp-harden.sh) launcher selects hardening by default. `sh cp-harden.sh --full` and `sh cp-audit.sh --harden --full` request the same actions. The smaller `cp-freebsd.sh` is the prior native audit-only entry point with its separate permission options. Use `cp-audit.sh` for the new combined workflow.
 
-**Scope.** This is AI-assisted training material. Use it on noncompetition practice copies only. Keep it private within your team and out of competition rounds under the [CP-19 Rules Book, sections 3009–3011](https://www.uscyberpatriot.org/app/uploads/2026/09/CP19_RulesBook_Final-_-2-Sep-2026.pdf#page=31). See [verification results](TEST-RESULTS.md).
+**Practice only.** This is AI-assisted training material for disposable practice VMs. Keep it out of competition rounds. See the [CP-19 Rules Book, sections 3009–3011](https://www.uscyberpatriot.org/app/uploads/2026/09/CP19_RulesBook_Final-_-2-Sep-2026.pdf#page=31) and [verification results](TEST-RESULTS.md). Keep your scenario files, reports and recovery folders private.
 
-## Getting the private release
+## Download and preview
 
-Keep GitHub credentials off untrusted images. Download from [the private release](https://github.com/jyu6058-eng/cp-harden/releases/tag/v1.4) on a trusted host and transfer just the script. No GitHub tools are required after copying. A trusted Linux guest with an already authenticated `gh` can download, verify and preview the full plan in one command.
+[Download cp-audit.sh](https://github.com/jyu6058-eng/cp-harden/releases/download/v1.4/cp-audit.sh) from the [public release](https://github.com/jyu6058-eng/cp-harden/releases/tag/v1.4). No GitHub login or token is required. For an offline VM, transfer the file from a trusted host and use the commands above.
+
+On Linux with `curl`, this command downloads the script into a new temporary directory, checks its SHA-256 digest and previews the full plan.
 
 ```sh
-d=$(mktemp -d) && gh release download v1.4 -R jyu6058-eng/cp-harden -p cp-audit.sh -D "$d" && [ "$(sha256sum "$d/cp-audit.sh" | cut -d ' ' -f1)" = "0f8a8b25012934d8ec6753cb111efb159ec75d629ca0075eb9be8d026e970f7a" ] && sudo sh "$d/cp-audit.sh" --harden --full --preview
+d=$(mktemp -d) && curl -qfsSL https://github.com/jyu6058-eng/cp-harden/releases/download/v1.4/cp-audit.sh -o "$d/cp-audit.sh" && [ "$(sha256sum "$d/cp-audit.sh" | cut -d ' ' -f1)" = "0f8a8b25012934d8ec6753cb111efb159ec75d629ca0075eb9be8d026e970f7a" ] && sudo sh "$d/cp-audit.sh" --harden --full --preview
 ```
 
-To apply after preview, use `sudo sh "$d/cp-audit.sh" --harden --full` in the same shell. FreeBSD needs no Python or Bash. The Linux hardener requires `/usr/bin/python3` and targets Python 3.7 or later. The expanded Linux audit uses Bash. Installation and live availability of additional utilities determine which actions are possible.
+From a FreeBSD root console, use the base system tools.
+
+```sh
+d=$(mktemp -d /tmp/cp.XXXXXXXX) && fetch -o "$d/cp-audit.sh" https://github.com/jyu6058-eng/cp-harden/releases/download/v1.4/cp-audit.sh && [ "$(sha256 -q "$d/cp-audit.sh")" = "0f8a8b25012934d8ec6753cb111efb159ec75d629ca0075eb9be8d026e970f7a" ] && sh "$d/cp-audit.sh" --harden --full --preview
+```
+
+After checking the preview and taking a snapshot, use `sudo sh "$d/cp-audit.sh" --harden --full` in the same shell. Omit `sudo` at a FreeBSD root console. FreeBSD needs no Python or Bash. The Linux hardener requires `/usr/bin/python3` and targets Python 3.7 or later. The expanded Linux audit uses Bash. Installation and live availability of additional utilities determine which actions are possible.
 
 ## How the local scenario controls the plan
 

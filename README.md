@@ -1,6 +1,10 @@
 <!-- CP-AUDIT-USER-GUIDE -->
 # CP Audit + CP Harden 1.4
 
+> **Newer scripts:** for practice, use [cyberpatriot-script-tests](https://github.com/jyu6058-eng/cyberpatriot-script-tests) instead.
+> It has tested Linux (Mint 21, Debian 12, Ubuntu 22.04 and 24.04) and FreeBSD 14 scripts. This repository is an older, separate version
+> without those fixes. **Practice only**: the CyberPatriot rules do not allow AI-made scripts in competition rounds.
+
 **Copy one file, [cp-audit.sh](cp-audit.sh), to a trusted directory inside a disposable practice VM.** It includes the README reader, the expanded audit, and the hardening policies. Use `sh` with Unix line endings. Preserve evidence and take a VM snapshot before applying anything. Keep a working local administrator console open.
 
 | Action | Debian, Ubuntu or Linux Mint | FreeBSD root console |
